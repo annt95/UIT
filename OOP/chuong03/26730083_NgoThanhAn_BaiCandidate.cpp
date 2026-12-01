@@ -1,8 +1,4 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
-#define _CRT_SECURE_NO_WARNINGS   // để Visual Studio không báo lỗi khi dùng localtime
+#define _CRT_SECURE_NO_WARNINGS   
 #include <iostream>
 #include <string>
 #include <ctime>
@@ -12,46 +8,40 @@ class cCandidate {
 private:
     string maSo;
     string hoTen;
-    bool gioiTinh;   // true: Nam, false: Nữ
+    bool gioiTinh;  
     int namSinh;
-    float dtb;       // điểm trung bình
+    float dtb;      
 
 public:
-    cCandidate();                                    // tạo lập mặc định
+    cCandidate();                                    
     cCandidate(const string& ma, const string& ten,
-               bool laNam, int nam, float diem);     // tạo lập khi biết đủ thông tin
-    cCandidate(const cCandidate& c);                 // tạo lập từ thí sinh đã có (sao chép)
-    ~cCandidate();                                   // hủy đối tượng
+               bool laNam, int nam, float diem);     
+    cCandidate(const cCandidate& c);                 
+    ~cCandidate();                                   
 
-    void input();            // nhập từ bàn phím
-    void output() const;     // xuất ra màn hình
-    int getTuoi() const;     // tuổi = năm hiện tại - năm sinh
+    void input();            
+    void output() const;     
+    int getTuoi() const;     
 
-    // operator>> nhận cCandidate& (KHÔNG const) vì phải ghi dữ liệu vào c
     friend istream& operator>>(istream& is, cCandidate& c);
-    // operator<< chỉ đọc dữ liệu nên nhận const cCandidate&
     friend ostream& operator<<(ostream& os, const cCandidate& c);
 };
 
-// Tạo lập mặc định
+
 cCandidate::cCandidate() : maSo(""), hoTen(""), gioiTinh(true), namSinh(2000), dtb(0) {}
 
-// Tạo lập khi biết đầy đủ thông tin
 cCandidate::cCandidate(const string& ma, const string& ten, bool laNam, int nam, float diem)
     : maSo(ma), hoTen(ten), gioiTinh(laNam), namSinh(nam), dtb(diem) {}
 
-// Tạo lập từ một thí sinh đã có: chép từng thuộc tính của c sang đối tượng mới
 cCandidate::cCandidate(const cCandidate& c)
     : maSo(c.maSo), hoTen(c.hoTen), gioiTinh(c.gioiTinh), namSinh(c.namSinh), dtb(c.dtb) {}
 
-// Hủy: lớp không cấp phát động (string tự giải phóng) nên không cần làm gì
 cCandidate::~cCandidate() {}
 
-// Nhập thí sinh từ luồng is; họ tên dùng getline để nhận cả khoảng trắng
 istream& operator>>(istream& is, cCandidate& c) {
     cout << "Nhap ma so: ";
     is >> c.maSo;
-    is.ignore(1000, '\n');      // bỏ ký tự xuống dòng còn sót lại trước khi getline
+    is.ignore(1000, '\n');      
     cout << "Nhap ho ten: ";
     getline(is, c.hoTen);
     cout << "Nhap gioi tinh (1: Nam, 0: Nu): ";
@@ -64,8 +54,6 @@ istream& operator>>(istream& is, cCandidate& c) {
     is >> c.dtb;
     return is;
 }
-
-// Xuất thí sinh ra luồng os trên một dòng
 ostream& operator<<(ostream& os, const cCandidate& c) {
     os << "Ma so: " << c.maSo
        << " | Ho ten: " << c.hoTen
@@ -75,21 +63,18 @@ ostream& operator<<(ostream& os, const cCandidate& c) {
     return os;
 }
 
-// Nhập từ bàn phím: dùng lại operator>>
 void cCandidate::input() {
     cin >> *this;
 }
 
-// Xuất ra màn hình: dùng lại operator<<
 void cCandidate::output() const {
     cout << *this << "\n";
 }
 
-// Tuổi = năm hiện tại (lấy từ đồng hồ máy) - năm sinh
 int cCandidate::getTuoi() const {
-    time_t bayGio = time(0);              // số giây tính từ 01/01/1970
-    tm* thoiGian = localtime(&bayGio);    // đổi sang ngày giờ địa phương
-    int namHienTai = thoiGian->tm_year + 1900;   // tm_year đếm từ năm 1900
+    time_t bayGio = time(0);              
+    tm* thoiGian = localtime(&bayGio);    
+    int namHienTai = thoiGian->tm_year + 1900;  
     return namHienTai - namSinh;
 }
 

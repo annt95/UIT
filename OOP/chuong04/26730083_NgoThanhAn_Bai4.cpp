@@ -1,44 +1,37 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 using namespace std;
 
-// Đa thức P(x) = a_n x^n + ... + a_1 x + a_0
 class cDaThuc {
 private:
-    int bac;          // bậc n của đa thức
-    double* heSo;     // heSo[i] là hệ số của x^i (i = 0..bac), cấp phát động bac + 1 phần tử
+    int bac;          
+    double* heSo;     
 
-    void capPhat(int n);     // giải phóng vùng nhớ cũ, cấp phát n + 1 hệ số bằng 0
-    void chuanHoaBac();      // bỏ hệ số 0 ở bậc cao nhất (vd 0x^2 + 3 -> bậc 0)
+    void capPhat(int n);     
+    void chuanHoaBac();      
 
 public:
-    cDaThuc();                                 // đa thức bậc 0: P(x) = 0
-    cDaThuc(int n);                            // đa thức bậc n, các hệ số bằng 0
-    cDaThuc(const cDaThuc& other);             // constructor sao chép (sao chép sâu)
-    ~cDaThuc();                                // destructor: giải phóng bộ nhớ
-    cDaThuc& operator=(const cDaThuc& other);  // toán tử gán (sao chép sâu)
+    cDaThuc();                                 
+    cDaThuc(int n);                            
+    cDaThuc(const cDaThuc& other);             
+    ~cDaThuc();                                
+    cDaThuc& operator=(const cDaThuc& other);  
 
-    int getBac() const;                        // lấy bậc
-    bool setHeSo(int i, double giaTri);        // gán hệ số của x^i; false nếu i ngoài [0, bac]
+    int getBac() const;                        
+    bool setHeSo(int i, double giaTri);        
 
-    void input();                              // nhập bậc và các hệ số
-    void output() const;                       // xuất dạng 2x^3 - x + 5
-    double tinhGiaTri(double x) const;         // giá trị P(x)
-    cDaThuc cong(const cDaThuc& q) const;      // this + q
-    cDaThuc tru(const cDaThuc& q) const;       // this - q
+    void input();                              
+    void output() const;                       
+    double tinhGiaTri(double x) const;         
+    cDaThuc cong(const cDaThuc& q) const;      
+    cDaThuc tru(const cDaThuc& q) const;       
 };
 
-// Giải phóng vùng nhớ cũ rồi cấp phát n + 1 hệ số mới
 void cDaThuc::capPhat(int n) {
-    delete[] heSo;                  // delete[] với nullptr vẫn an toàn
+    delete[] heSo;                  
     bac = n;
-    heSo = new double[bac + 1]();   // () để mọi hệ số ban đầu bằng 0
+    heSo = new double[bac + 1]();   
 }
 
-// Giảm bậc khi hệ số bậc cao nhất bằng 0 (vùng nhớ thừa vẫn được giải phóng ở destructor)
 void cDaThuc::chuanHoaBac() {
     while (bac > 0 && heSo[bac] == 0)
         bac--;
@@ -48,14 +41,12 @@ cDaThuc::cDaThuc() : bac(0), heSo(nullptr) {
     capPhat(0);
 }
 
-// Bậc âm không hợp lệ nên dùng bậc 0
 cDaThuc::cDaThuc(int n) : bac(0), heSo(nullptr) {
     if (n < 0)
         n = 0;
     capPhat(n);
 }
 
-// Constructor sao chép: cấp phát mảng hệ số RIÊNG rồi chép từng hệ số
 cDaThuc::cDaThuc(const cDaThuc& other) : bac(0), heSo(nullptr) {
     capPhat(other.bac);
     for (int i = 0; i <= bac; i++)
@@ -66,9 +57,8 @@ cDaThuc::~cDaThuc() {
     delete[] heSo;
 }
 
-// Toán tử gán: bỏ mảng cũ, cấp phát mảng mới rồi chép từ other
 cDaThuc& cDaThuc::operator=(const cDaThuc& other) {
-    if (this != &other) {           // tránh tự gán
+    if (this != &other) {         
         capPhat(other.bac);
         for (int i = 0; i <= bac; i++)
             heSo[i] = other.heSo[i];
@@ -80,7 +70,6 @@ int cDaThuc::getBac() const {
     return bac;
 }
 
-// Chỉ gán khi chỉ số i hợp lệ
 bool cDaThuc::setHeSo(int i, double giaTri) {
     if (i < 0 || i > bac)
         return false;
@@ -88,12 +77,11 @@ bool cDaThuc::setHeSo(int i, double giaTri) {
     return true;
 }
 
-// Nhập bậc n (>= 0), rồi nhập hệ số từ bậc cao xuống bậc thấp như cách viết P(x)
 void cDaThuc::input() {
     int n = 0;
     cout << "  Nhap bac n (>= 0): ";
     cin >> n;
-    while (n < 0 && cin) {          // dừng nếu cin lỗi để không lặp vô hạn
+    while (n < 0 && cin) {          
         cout << "  Bac phai >= 0, nhap lai: ";
         cin >> n;
     }
@@ -107,20 +95,20 @@ void cDaThuc::input() {
     chuanHoaBac();
 }
 
-// Xuất từ bậc cao xuống bậc thấp, bỏ các hạng tử có hệ số 0
+
 void cDaThuc::output() const {
-    bool daIn = false;                       // đã in hạng tử nào chưa
+    bool daIn = false;                       
     for (int i = bac; i >= 0; i--) {
         double a = heSo[i];
         if (a == 0)
             continue;
         if (daIn)
-            cout << (a < 0 ? " - " : " + ");  // dấu giữa các hạng tử
+            cout << (a < 0 ? " - " : " + ");  
         else if (a < 0)
-            cout << "-";                      // hạng tử đầu tiên âm
+            cout << "-";                      
         double triTuyetDoi = (a < 0) ? -a : a;
         if (triTuyetDoi != 1 || i == 0)
-            cout << triTuyetDoi;              // hệ số 1 thì không viết (trừ hằng số)
+            cout << triTuyetDoi;              
         if (i > 0)
             cout << "x";
         if (i > 1)
@@ -128,10 +116,9 @@ void cDaThuc::output() const {
         daIn = true;
     }
     if (!daIn)
-        cout << 0;                           // mọi hệ số đều bằng 0
+        cout << 0;                           
 }
 
-// P(x) = tổng heSo[i] * x^i, với luyThua giữ giá trị x^i
 double cDaThuc::tinhGiaTri(double x) const {
     double kq = 0;
     double luyThua = 1;
@@ -142,10 +129,9 @@ double cDaThuc::tinhGiaTri(double x) const {
     return kq;
 }
 
-// Cộng các hệ số cùng bậc; bậc của tổng tối đa bằng bậc lớn hơn
 cDaThuc cDaThuc::cong(const cDaThuc& q) const {
     int n = (bac > q.bac) ? bac : q.bac;
-    cDaThuc kq(n);                           // các hệ số ban đầu bằng 0
+    cDaThuc kq(n);                           
     for (int i = 0; i <= bac; i++)
         kq.heSo[i] = kq.heSo[i] + heSo[i];
     for (int i = 0; i <= q.bac; i++)
@@ -154,7 +140,6 @@ cDaThuc cDaThuc::cong(const cDaThuc& q) const {
     return kq;
 }
 
-// Trừ các hệ số cùng bậc
 cDaThuc cDaThuc::tru(const cDaThuc& q) const {
     int n = (bac > q.bac) ? bac : q.bac;
     cDaThuc kq(n);
@@ -168,11 +153,11 @@ cDaThuc cDaThuc::tru(const cDaThuc& q) const {
 
 int main() {
     cout << "===== 1. Khoi tao da thuc bac 0 va bac n =====\n";
-    cDaThuc p0;             // bậc 0: P(x) = 0
-    cDaThuc p3(3);          // bậc 3, các hệ số bằng 0
-    p3.setHeSo(3, 2);       // 2x^3
-    p3.setHeSo(1, -1);      // -x
-    p3.setHeSo(0, 5);       // +5
+    cDaThuc p0;             
+    cDaThuc p3(3);          
+    p3.setHeSo(3, 2);       
+    p3.setHeSo(1, -1);      
+    p3.setHeSo(0, 5);       
     cout << "cDaThuc()               : ";
     p0.output();
     cout << "  (bac " << p0.getBac() << ")\n";
