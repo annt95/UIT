@@ -1,39 +1,31 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 using namespace std;
 
-// Đơn thức P(x) = a * x^b
 class cDonThuc {
 private:
-    double heSo;   // hệ số a
-    int soMu;      // số mũ b (luôn >= 0)
+    double heSo;   
+    int soMu;      
 
 public:
-    cDonThuc();                    // mặc định: đơn thức 0 (a = 0, b = 0)
-    cDonThuc(double a, int b);     // tạo lập khi biết hệ số và số mũ
+    cDonThuc();                   
+    cDonThuc(double a, int b);     
 
-    void input();                  // nhập hệ số, số mũ
-    void output() const;           // xuất dạng ax^b
+    void input();                  
+    void output() const;          
 
-    double getHeSo() const;        // lấy hệ số
-    int getSoMu() const;           // lấy số mũ
-    void setHeSo(double a);        // thay đổi hệ số
-    bool setSoMu(int b);           // thay đổi số mũ; trả về false nếu b < 0 (không hợp lệ)
+    double getHeSo() const;        
+    int getSoMu() const;           
+    void setHeSo(double a);        
+    bool setSoMu(int b);           
 
-    double tinhGiaTri(double x) const;          // giá trị P(x) = a * x^b
-    cDonThuc daoHam() const;                    // (ax^b)' = (a*b) x^(b-1)
-    bool isCungBac(const cDonThuc& d) const;    // hai đơn thức có cùng số mũ không
+    double tinhGiaTri(double x) const;          
+    cDonThuc daoHam() const;                    
+    bool isCungBac(const cDonThuc& d) const;    
 
-    // Hàm bạn: không phải phương thức của lớp nhưng được truy cập trực tiếp heSo, soMu
     friend cDonThuc tong(const cDonThuc& d1, const cDonThuc& d2);
 };
 
 cDonThuc::cDonThuc() : heSo(0), soMu(0) {}
-
-// Số mũ âm không hợp lệ với đơn thức nên gán số mũ = 0
 cDonThuc::cDonThuc(double a, int b) : heSo(a), soMu(b) {
     if (soMu < 0) {
         cout << "[Canh bao] So mu am khong hop le -> tu dong gan so mu = 0\n";
@@ -41,34 +33,33 @@ cDonThuc::cDonThuc(double a, int b) : heSo(a), soMu(b) {
     }
 }
 
-// Nhập hệ số và số mũ; số mũ âm thì bắt nhập lại
 void cDonThuc::input() {
     cout << "  Nhap he so a: ";
     cin >> heSo;
     cout << "  Nhap so mu b (>= 0): ";
     cin >> soMu;
-    while (soMu < 0 && cin) {   // dừng nếu cin lỗi để không lặp vô hạn
+    while (soMu < 0 && cin) {  
         cout << "  So mu phai >= 0, nhap lai: ";
         cin >> soMu;
     }
     if (soMu < 0)
-        soMu = 0;               // phòng trường hợp nhập lỗi
+        soMu = 0;               
 }
 
 // Xuất gọn: 3x^2, -x, 2x, 5, 0 ...
 void cDonThuc::output() const {
-    if (heSo == 0) {            // hệ số 0 thì đơn thức bằng 0
+    if (heSo == 0) {            
         cout << 0;
         return;
     }
-    if (soMu == 0) {            // x^0 = 1 nên chỉ còn hệ số
+    if (soMu == 0) {           
         cout << heSo;
         return;
     }
     if (heSo == -1)
-        cout << "-";            // -1x viết là -x
+        cout << "-";            
     else if (heSo != 1)
-        cout << heSo;           // 1x viết là x
+        cout << heSo;           
     cout << "x";
     if (soMu > 1)
         cout << "^" << soMu;
@@ -86,7 +77,6 @@ void cDonThuc::setHeSo(double a) {
     heSo = a;
 }
 
-// Chỉ cập nhật khi số mũ hợp lệ (>= 0)
 bool cDonThuc::setSoMu(int b) {
     if (b < 0)
         return false;
@@ -94,7 +84,6 @@ bool cDonThuc::setSoMu(int b) {
     return true;
 }
 
-// Tính x^b bằng vòng lặp rồi nhân với hệ số
 double cDonThuc::tinhGiaTri(double x) const {
     double luyThua = 1;
     for (int i = 0; i < soMu; i++)
@@ -113,7 +102,6 @@ bool cDonThuc::isCungBac(const cDonThuc& d) const {
     return soMu == d.soMu;
 }
 
-// Hàm bạn: ax^b + cx^b = (a + c)x^b; khác bậc thì không cộng thành 1 đơn thức được
 cDonThuc tong(const cDonThuc& d1, const cDonThuc& d2) {
     if (d1.soMu != d2.soMu) {
         cout << "[Loi] Hai don thuc khong cung bac -> tra ve don thuc 0\n";

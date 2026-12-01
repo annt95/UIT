@@ -1,32 +1,28 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 using namespace std;
 
 class cSoPhuc {
 private:
-    double thuc;   // phần thực
-    double ao;     // phần ảo
+    double thuc;   
+    double ao;     
 
 public:
-    cSoPhuc();                                 // mặc định: 0 + 0i
-    cSoPhuc(double phanThuc, double phanAo);   // tạo lập khi biết phần thực, phần ảo
+    cSoPhuc();                                 
+    cSoPhuc(double phanThuc, double phanAo);   
 
-    double getThuc() const;          // lấy phần thực
-    double getAo() const;            // lấy phần ảo
-    void setThuc(double phanThuc);   // thay đổi phần thực
-    void setAo(double phanAo);       // thay đổi phần ảo
+    double getThuc() const;          
+    double getAo() const;            
+    void setThuc(double phanThuc);   
+    void setAo(double phanAo);       
 
-    void input();            // nhập số phức
-    void output() const;     // xuất dạng a + bi hoặc a - bi
-    bool isZero() const;     // kiểm tra có phải 0 + 0i không
+    void input();            
+    void output() const;     
+    bool isZero() const;     
 
-    cSoPhuc cong(const cSoPhuc& z) const;   // this + z
-    cSoPhuc tru(const cSoPhuc& z) const;    // this - z
-    cSoPhuc nhan(const cSoPhuc& z) const;   // this * z
-    cSoPhuc chia(const cSoPhuc& z) const;   // this / z
+    cSoPhuc cong(const cSoPhuc& z) const;   
+    cSoPhuc tru(const cSoPhuc& z) const;    
+    cSoPhuc nhan(const cSoPhuc& z) const;   
+    cSoPhuc chia(const cSoPhuc& z) const;   
 };
 
 cSoPhuc::cSoPhuc() : thuc(0), ao(0) {}
@@ -49,7 +45,6 @@ void cSoPhuc::setAo(double phanAo) {
     ao = phanAo;
 }
 
-// Nhập phần thực và phần ảo
 void cSoPhuc::input() {
     cout << "  Nhap phan thuc: ";
     cin >> thuc;
@@ -57,10 +52,9 @@ void cSoPhuc::input() {
     cin >> ao;
 }
 
-// Xuất dạng a + bi (phần ảo >= 0) hoặc a - bi (phần ảo < 0)
 void cSoPhuc::output() const {
     double t = thuc, a = ao;
-    if (t == 0) t = 0;   // đổi -0 thành 0 để không in ra "-0"
+    if (t == 0) t = 0;  
     if (a == 0) a = 0;
     if (a >= 0)
         cout << t << " + " << a << "i";
@@ -68,27 +62,22 @@ void cSoPhuc::output() const {
         cout << t << " - " << -a << "i";
 }
 
-// Số phức bằng 0 khi cả phần thực và phần ảo đều bằng 0
 bool cSoPhuc::isZero() const {
     return thuc == 0 && ao == 0;
 }
 
-// (a + bi) + (c + di) = (a + c) + (b + d)i
 cSoPhuc cSoPhuc::cong(const cSoPhuc& z) const {
     return cSoPhuc(thuc + z.thuc, ao + z.ao);
 }
 
-// (a + bi) - (c + di) = (a - c) + (b - d)i
 cSoPhuc cSoPhuc::tru(const cSoPhuc& z) const {
     return cSoPhuc(thuc - z.thuc, ao - z.ao);
 }
 
-// (a + bi)(c + di) = (ac - bd) + (ad + bc)i
 cSoPhuc cSoPhuc::nhan(const cSoPhuc& z) const {
     return cSoPhuc(thuc * z.thuc - ao * z.ao, thuc * z.ao + ao * z.thuc);
 }
 
-// (a + bi) / (c + di) = [(ac + bd) + (bc - ad)i] / (c^2 + d^2); không chia được cho 0 + 0i
 cSoPhuc cSoPhuc::chia(const cSoPhuc& z) const {
     if (z.isZero()) {
         cout << "[Loi] Khong the chia cho so phuc 0 -> tra ve 0 + 0i\n";

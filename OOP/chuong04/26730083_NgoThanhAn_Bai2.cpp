@@ -1,56 +1,49 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
-#include <cstdlib>   // rand, srand
-#include <ctime>     // time
+#include <cstdlib>   
+#include <ctime>     
 using namespace std;
 
 class cPhanSo {
 private:
-    int tu;    // tử số
-    int mau;   // mẫu số (luôn dương sau khi chuẩn hóa)
+    int tu;    
+    int mau;   
 
-    static int ucln(int a, int b);   // ước chung lớn nhất, dùng để rút gọn
-    void chuanHoa();                 // đưa dấu âm lên tử và rút gọn
+    static int ucln(int a, int b);   
+    void chuanHoa();                
 
 public:
-    cPhanSo();                       // 0/1 – bắt buộc phải có để tạo được mảng cPhanSo
-    cPhanSo(int tuSo, int mauSo);    // khởi tạo khi biết tử và mẫu
+    cPhanSo();                       
+    cPhanSo(int tuSo, int mauSo);   
 
-    void input();            // nhập phân số
-    void output() const;     // xuất phân số
+    void input();            
+    void output() const;     
 
-    friend class arrPhanSo;  // lớp bạn: arrPhanSo được truy cập trực tiếp tu, mau
+    friend class arrPhanSo;  
 };
 
 class arrPhanSo {
 private:
-    cPhanSo* ds;   // mảng động các đối tượng cPhanSo
-    int n;         // số phân số
+    cPhanSo* ds;   
+    int n;         
 
-    void capPhat(int soPhanTu);                               // giải phóng cũ, cấp phát mới
-    static bool nhoHon(const cPhanSo& p, const cPhanSo& q);   // p < q ?
-    static bool laSoNguyenTo(int x);                          // x có phải số nguyên tố không
+    void capPhat(int soPhanTu);                              
+    static bool nhoHon(const cPhanSo& p, const cPhanSo& q);  
+    static bool laSoNguyenTo(int x);                          
 
 public:
-    arrPhanSo();                                   // danh sách rỗng
-    arrPhanSo(const arrPhanSo& other);             // constructor sao chép (sao chép sâu)
-    ~arrPhanSo();                                  // destructor: giải phóng bộ nhớ
-    arrPhanSo& operator=(const arrPhanSo& other);  // toán tử gán (sao chép sâu)
+    arrPhanSo();                                   
+    arrPhanSo(const arrPhanSo& other);             
+    ~arrPhanSo();                                  
+    arrPhanSo& operator=(const arrPhanSo& other);  
 
-    void input();                      // 1. nhập các phân số
-    void output() const;               // 2. xuất danh sách phân số
-    void taoNgauNhien(int soPhanTu);   // 3. tạo n phân số ngẫu nhiên
-    bool timMax(cPhanSo& kq) const;    // 4. tìm phân số lớn nhất; false nếu danh sách rỗng
-    int demTuNguyenTo() const;         // 5. đếm phân số có tử là số nguyên tố
-    void sapXepTang();                 // 6. sắp xếp tăng dần
+    void input();                      
+    void output() const;               
+    void taoNgauNhien(int soPhanTu);   
+    bool timMax(cPhanSo& kq) const;    
+    int demTuNguyenTo() const;         
+    void sapXepTang();                 
 };
 
-// ===== Cài đặt cPhanSo =====
-
-// Ước chung lớn nhất của |a| và |b| (thuật toán Euclid)
 int cPhanSo::ucln(int a, int b) {
     if (a < 0) a = -a;
     if (b < 0) b = -b;
@@ -62,7 +55,6 @@ int cPhanSo::ucln(int a, int b) {
     return a;
 }
 
-// Mẫu luôn dương (dấu âm chuyển lên tử), sau đó rút gọn tối giản
 void cPhanSo::chuanHoa() {
     if (mau < 0) {
         tu = -tu;
@@ -77,7 +69,6 @@ void cPhanSo::chuanHoa() {
 
 cPhanSo::cPhanSo() : tu(0), mau(1) {}
 
-// Mẫu = 0 không hợp lệ nên gán mẫu = 1
 cPhanSo::cPhanSo(int tuSo, int mauSo) : tu(tuSo), mau(mauSo) {
     if (mau == 0) {
         cout << "[Canh bao] Mau so bang 0 khong hop le -> tu dong gan mau = 1\n";
@@ -86,22 +77,20 @@ cPhanSo::cPhanSo(int tuSo, int mauSo) : tu(tuSo), mau(mauSo) {
     chuanHoa();
 }
 
-// Nhập tử và mẫu; mẫu = 0 thì bắt nhập lại
 void cPhanSo::input() {
     cout << "  Nhap tu so: ";
     cin >> tu;
     cout << "  Nhap mau so: ";
     cin >> mau;
-    while (mau == 0 && cin) {   // dừng nếu cin lỗi để không lặp vô hạn
+    while (mau == 0 && cin) {   
         cout << "  Mau so phai khac 0, nhap lai: ";
         cin >> mau;
     }
     if (mau == 0)
-        mau = 1;                // phòng trường hợp nhập lỗi
+        mau = 1;               
     chuanHoa();
 }
 
-// Xuất dạng tu/mau; mẫu = 1 thì chỉ in tử
 void cPhanSo::output() const {
     if (mau == 1)
         cout << tu;
@@ -109,23 +98,20 @@ void cPhanSo::output() const {
         cout << tu << "/" << mau;
 }
 
-// ===== Cài đặt arrPhanSo =====
 
-// Giải phóng vùng nhớ cũ rồi cấp phát mảng mới gồm soPhanTu phân số
 void arrPhanSo::capPhat(int soPhanTu) {
-    delete[] ds;                // delete[] với nullptr vẫn an toàn
+    delete[] ds;                
     if (soPhanTu <= 0) {
         ds = nullptr;
         n = 0;
     } else {
         n = soPhanTu;
-        ds = new cPhanSo[n];    // new[] gọi constructor mặc định cho từng phần tử (mỗi phần tử = 0/1)
+        ds = new cPhanSo[n];    
     }
 }
 
 arrPhanSo::arrPhanSo() : ds(nullptr), n(0) {}
 
-// Constructor sao chép: cấp phát mảng RIÊNG rồi chép từng phân số
 arrPhanSo::arrPhanSo(const arrPhanSo& other) : ds(nullptr), n(0) {
     capPhat(other.n);
     for (int i = 0; i < n; i++)
@@ -133,12 +119,11 @@ arrPhanSo::arrPhanSo(const arrPhanSo& other) : ds(nullptr), n(0) {
 }
 
 arrPhanSo::~arrPhanSo() {
-    delete[] ds;                // gọi destructor cho từng phần tử rồi trả vùng nhớ
+    delete[] ds;                
 }
 
-// Toán tử gán: bỏ mảng cũ, cấp phát mảng mới rồi chép từ other
 arrPhanSo& arrPhanSo::operator=(const arrPhanSo& other) {
-    if (this != &other) {       // tránh tự gán
+    if (this != &other) {       
         capPhat(other.n);
         for (int i = 0; i < n; i++)
             ds[i] = other.ds[i];
@@ -146,13 +131,10 @@ arrPhanSo& arrPhanSo::operator=(const arrPhanSo& other) {
     return *this;
 }
 
-// So sánh p < q bằng nhân chéo: a/b < c/d  <=>  a*d < c*b (vì b, d > 0)
-// Truy cập trực tiếp p.tu, p.mau được là nhờ arrPhanSo là lớp bạn của cPhanSo
 bool arrPhanSo::nhoHon(const cPhanSo& p, const cPhanSo& q) {
     return p.tu * q.mau < q.tu * p.mau;
 }
 
-// Số nguyên tố: lớn hơn 1 và không chia hết cho số nào từ 2 đến căn bậc hai của nó
 bool arrPhanSo::laSoNguyenTo(int x) {
     if (x < 2)
         return false;
@@ -162,7 +144,6 @@ bool arrPhanSo::laSoNguyenTo(int x) {
     return true;
 }
 
-// Nhập n (phải > 0) rồi nhập từng phân số
 void arrPhanSo::input() {
     int soPhanTu = 0;
     cout << "Nhap so phan so n: ";
@@ -178,7 +159,6 @@ void arrPhanSo::input() {
     }
 }
 
-// Xuất các phân số trên một dòng
 void arrPhanSo::output() const {
     if (n == 0) {
         cout << "(danh sach rong)\n";
@@ -191,7 +171,6 @@ void arrPhanSo::output() const {
     cout << "\n";
 }
 
-// Tạo n phân số ngẫu nhiên: tử trong [-10, 10], mẫu trong [1, 10] (không bao giờ bằng 0)
 void arrPhanSo::taoNgauNhien(int soPhanTu) {
     capPhat(soPhanTu);
     for (int i = 0; i < n; i++) {
@@ -201,7 +180,6 @@ void arrPhanSo::taoNgauNhien(int soPhanTu) {
     }
 }
 
-// Tìm phân số lớn nhất bằng cách so sánh lần lượt
 bool arrPhanSo::timMax(cPhanSo& kq) const {
     if (n == 0)
         return false;
@@ -212,7 +190,6 @@ bool arrPhanSo::timMax(cPhanSo& kq) const {
     return true;
 }
 
-// Phân số luôn ở dạng tối giản nên tử được xét sau khi rút gọn (vd 4/6 lưu là 2/3 -> tử 2)
 int arrPhanSo::demTuNguyenTo() const {
     int dem = 0;
     for (int i = 0; i < n; i++)
@@ -221,7 +198,6 @@ int arrPhanSo::demTuNguyenTo() const {
     return dem;
 }
 
-// Sắp xếp tăng dần bằng thuật toán đổi chỗ trực tiếp (Interchange Sort)
 void arrPhanSo::sapXepTang() {
     for (int i = 0; i < n - 1; i++)
         for (int j = i + 1; j < n; j++)
@@ -233,7 +209,7 @@ void arrPhanSo::sapXepTang() {
 }
 
 int main() {
-    srand((unsigned int)time(0));   // khởi tạo bộ sinh số ngẫu nhiên MỘT lần
+    srand((unsigned int)time(0));   
 
     cout << "===== 1. Nhap cac phan so =====\n";
     arrPhanSo ds;
@@ -262,7 +238,7 @@ int main() {
     cout << "Co " << ds.demTuNguyenTo() << " phan so co tu la so nguyen to\n";
 
     cout << "\n===== 6. Sap xep cac phan so tang dan =====\n";
-    arrPhanSo truocSapXep(ds);   // giữ bản gốc bằng constructor sao chép
+    arrPhanSo truocSapXep(ds);   
     ds.sapXepTang();
     cout << "Truoc khi sap xep: ";
     truocSapXep.output();

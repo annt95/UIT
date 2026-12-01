@@ -1,7 +1,3 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -14,23 +10,20 @@ private:
     float diemVan;
 
 public:
-    cHocSinh();                                          // khởi tạo mặc định
-    cHocSinh(const string& ten, float toan, float van);  // khởi tạo khi biết đủ thông tin
+    cHocSinh();                                          
+    cHocSinh(const string& ten, float toan, float van);  
 
-    void input();              // nhập họ tên, điểm toán, điểm văn
-    void output() const;       // xuất thông tin, điểm trung bình và xếp loại
-    float tinhDTB() const;     // điểm trung bình = (toán + văn) / 2
-    string xepLoai() const;    // Giỏi / Khá / Trung bình / Yếu
+    void input();              
+    void output() const;       
+    float tinhDTB() const;     
+    string xepLoai() const;   
 };
 
-// Khởi tạo mặc định
 cHocSinh::cHocSinh() : hoTen(""), diemToan(0), diemVan(0) {}
 
-// Khởi tạo khi biết họ tên và 2 điểm
 cHocSinh::cHocSinh(const string& ten, float toan, float van)
     : hoTen(ten), diemToan(toan), diemVan(van) {}
 
-// Nhập thông tin; họ tên dùng getline để nhận cả khoảng trắng
 void cHocSinh::input() {
     cout << "Nhap ho ten: ";
     getline(cin, hoTen);
@@ -40,12 +33,10 @@ void cHocSinh::input() {
     cin >> diemVan;
 }
 
-// Điểm trung bình của 2 môn
 float cHocSinh::tinhDTB() const {
     return (diemToan + diemVan) / 2;
 }
 
-// Xếp loại: Giỏi >= 8, Khá >= 6.5, Trung bình >= 5, còn lại là Yếu
 string cHocSinh::xepLoai() const {
     float dtb = tinhDTB();
     if (dtb >= 8)
@@ -57,7 +48,6 @@ string cHocSinh::xepLoai() const {
     return "Yeu";
 }
 
-// Xuất thông tin học sinh trên một dòng
 void cHocSinh::output() const {
     cout << "Ho ten: " << hoTen
          << " | Toan: " << diemToan
@@ -67,7 +57,7 @@ void cHocSinh::output() const {
 }
 
 int main() {
-    cout << fixed << setprecision(2);   // in số thực với 2 chữ số thập phân
+    cout << fixed << setprecision(2);   
 
     cout << "===== 1. Nhap thong tin hoc sinh =====\n";
     cHocSinh hs;
@@ -83,10 +73,10 @@ int main() {
     hs.output();
 
     cout << "\n===== 5. Minh hoa 4 muc xep loai (constructor co tham so) =====\n";
-    cHocSinh a("Hoc sinh A", 9, 8);      // DTB 8.5  -> Gioi
-    cHocSinh b("Hoc sinh B", 7, 6);      // DTB 6.5  -> Kha (đúng ngưỡng)
-    cHocSinh c("Hoc sinh C", 5, 5);      // DTB 5.0  -> Trung binh (đúng ngưỡng)
-    cHocSinh d("Hoc sinh D", 4, 5.5f);   // DTB 4.75 -> Yeu
+    cHocSinh a("Hoc sinh A", 9, 8);      
+    cHocSinh b("Hoc sinh B", 7, 6);      
+    cHocSinh c("Hoc sinh C", 5, 5);      
+    cHocSinh d("Hoc sinh D", 4, 5.5f);   
     a.output();
     b.output();
     c.output();

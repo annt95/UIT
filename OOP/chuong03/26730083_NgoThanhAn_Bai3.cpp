@@ -1,7 +1,3 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 #include <iomanip>
 #include <cmath>
@@ -9,23 +5,22 @@ using namespace std;
 
 class cDiem {
 private:
-    double x;   // hoành độ
-    double y;   // tung độ
+    double x;   
+    double y;   
 
 public:
-    cDiem();                               // mặc định: gốc tọa độ (0, 0)
-    cDiem(double hoanhDo, double tungDo);  // khởi tạo khi biết tọa độ
+    cDiem();                               
+    cDiem(double hoanhDo, double tungDo);  
 
-    void input();                              // nhập tọa độ
-    void output() const;                       // xuất dạng (x, y)
-    double khoangCach(const cDiem& d) const;   // khoảng cách từ điểm này tới điểm d
+    void input();                              
+    void output() const;                       
+    double khoangCach(const cDiem& d) const;  
 };
 
 cDiem::cDiem() : x(0), y(0) {}
 
 cDiem::cDiem(double hoanhDo, double tungDo) : x(hoanhDo), y(tungDo) {}
 
-// Nhập hoành độ và tung độ
 void cDiem::input() {
     cout << "  Nhap hoanh do x: ";
     cin >> x;
@@ -33,12 +28,10 @@ void cDiem::input() {
     cin >> y;
 }
 
-// Xuất tọa độ dạng (x, y)
 void cDiem::output() const {
     cout << "(" << x << ", " << y << ")";
 }
 
-// Khoảng cách AB = sqrt((xA - xB)^2 + (yA - yB)^2)
 double cDiem::khoangCach(const cDiem& d) const {
     double dx = x - d.x;
     double dy = y - d.y;
@@ -46,10 +39,10 @@ double cDiem::khoangCach(const cDiem& d) const {
 }
 
 int main() {
-    cout << fixed << setprecision(2);   // in số thực với 2 chữ số thập phân
+    cout << fixed << setprecision(2);   
 
     cout << "===== 1. Khoi tao diem (mac dinh va co tham so) =====\n";
-    cDiem goc;          // (0, 0)
+    cDiem goc;         
     cDiem m(3, 4);
     cout << "O = "; goc.output(); cout << ", M = "; m.output(); cout << "\n";
     cout << "Khoang cach OM = " << goc.khoangCach(m) << "\n";

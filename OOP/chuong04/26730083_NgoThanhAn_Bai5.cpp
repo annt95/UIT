@@ -1,7 +1,3 @@
-// MSSV: 26730083
-// Họ và tên: Ngô Thành An
-// Ngày sinh: 31/01/1995
-
 #include <iostream>
 #include <string>
 using namespace std;
@@ -10,15 +6,15 @@ class cBook {
 private:
     string maSach;
     string tenSach;
-    int namXB;      // năm xuất bản
-    int soTrang;    // tổng số trang
+    int namXB;     
+    int soTrang;    
 
 public:
-    cBook();                                                          // mặc định (cần để tạo mảng cBook)
-    cBook(const string& ma, const string& ten, int nam, int trang);   // thiết lập khi biết đủ thông tin
+    cBook();                                                         
+    cBook(const string& ma, const string& ten, int nam, int trang);   
 
-    void input();            // nhập thông tin sách từ bàn phím
-    void output() const;     // xuất thông tin sách ra màn hình
+    void input();            
+    void output() const;     
 
     // Truy vấn
     string getMaSach() const;
@@ -26,7 +22,6 @@ public:
     int getNamXB() const;
     int getSoTrang() const;
 
-    // Cập nhật (trả về false nếu giá trị không hợp lệ)
     void setMaSach(const string& ma);
     void setTenSach(const string& ten);
     bool setNamXB(int nam);
@@ -35,34 +30,32 @@ public:
 
 class cListBook {
 private:
-    cBook* ds;   // mảng động các đối tượng cBook
-    int n;       // số sách
+    cBook* ds;   
+    int n;       
 
-    void capPhat(int soSach);   // giải phóng mảng cũ, cấp phát mảng mới
+    void capPhat(int soSach);   
 
 public:
-    cListBook();                                   // danh sách rỗng
-    cListBook(const cListBook& other);             // constructor sao chép (sao chép sâu)
-    ~cListBook();                                  // destructor: giải phóng bộ nhớ
-    cListBook& operator=(const cListBook& other);  // toán tử gán (sao chép sâu)
+    cListBook();                                   
+    cListBook(const cListBook& other);             
+    ~cListBook();                                  
+    cListBook& operator=(const cListBook& other);  
 
-    void input();                    // nhập danh sách sách
-    void output() const;             // xuất danh sách sách
-    void xuatSachMoiNhat() const;    // sách xuất bản gần đây nhất (có thể nhiều cuốn cùng năm)
+    void input();                    
+    void output() const;             
+    void xuatSachMoiNhat() const;    
 };
 
-// ===== Cài đặt cBook =====
 
 cBook::cBook() : maSach(""), tenSach(""), namXB(2000), soTrang(0) {}
 
 cBook::cBook(const string& ma, const string& ten, int nam, int trang)
     : maSach(ma), tenSach(ten), namXB(nam), soTrang(trang) {}
 
-// Nhập thông tin; tên sách dùng getline để nhận cả khoảng trắng
 void cBook::input() {
     cout << "  Nhap ma sach: ";
     cin >> maSach;
-    cin.ignore(1000, '\n');     // bỏ ký tự xuống dòng còn sót lại trước khi getline
+    cin.ignore(1000, '\n');     
     cout << "  Nhap ten sach: ";
     getline(cin, tenSach);
     cout << "  Nhap nam xuat ban: ";
@@ -71,7 +64,6 @@ void cBook::input() {
     cin >> soTrang;
 }
 
-// Xuất thông tin sách trên một dòng
 void cBook::output() const {
     cout << "Ma: " << maSach
          << " | Ten: " << tenSach
@@ -103,7 +95,6 @@ void cBook::setTenSach(const string& ten) {
     tenSach = ten;
 }
 
-// Năm xuất bản phải > 0
 bool cBook::setNamXB(int nam) {
     if (nam <= 0)
         return false;
@@ -119,23 +110,19 @@ bool cBook::setSoTrang(int trang) {
     return true;
 }
 
-// ===== Cài đặt cListBook =====
-
-// Giải phóng mảng cũ rồi cấp phát mảng mới gồm soSach cuốn sách
 void cListBook::capPhat(int soSach) {
-    delete[] ds;                // delete[] với nullptr vẫn an toàn
+    delete[] ds;                
     if (soSach <= 0) {
         ds = nullptr;
         n = 0;
     } else {
         n = soSach;
-        ds = new cBook[n];      // new[] gọi constructor mặc định cho từng cuốn sách
+        ds = new cBook[n];      
     }
 }
 
 cListBook::cListBook() : ds(nullptr), n(0) {}
 
-// Constructor sao chép: cấp phát mảng RIÊNG rồi chép từng cuốn sách
 cListBook::cListBook(const cListBook& other) : ds(nullptr), n(0) {
     capPhat(other.n);
     for (int i = 0; i < n; i++)
@@ -146,9 +133,8 @@ cListBook::~cListBook() {
     delete[] ds;
 }
 
-// Toán tử gán: bỏ mảng cũ, cấp phát mảng mới rồi chép từ other
 cListBook& cListBook::operator=(const cListBook& other) {
-    if (this != &other) {       // tránh tự gán
+    if (this != &other) {      
         capPhat(other.n);
         for (int i = 0; i < n; i++)
             ds[i] = other.ds[i];
@@ -156,12 +142,11 @@ cListBook& cListBook::operator=(const cListBook& other) {
     return *this;
 }
 
-// Nhập số sách (phải > 0) rồi nhập từng cuốn (gọi cBook::input)
 void cListBook::input() {
     int soSach = 0;
     cout << "Nhap so luong sach: ";
     cin >> soSach;
-    while (soSach <= 0 && cin) {    // dừng nếu cin lỗi để không lặp vô hạn
+    while (soSach <= 0 && cin) {    
         cout << "So luong phai > 0, nhap lai: ";
         cin >> soSach;
     }
@@ -171,8 +156,6 @@ void cListBook::input() {
         ds[i].input();
     }
 }
-
-// Xuất danh sách có đánh số thứ tự
 void cListBook::output() const {
     if (n == 0) {
         cout << "(danh sach rong)\n";
@@ -184,7 +167,6 @@ void cListBook::output() const {
     }
 }
 
-// Tìm năm xuất bản lớn nhất rồi in tất cả sách có năm đó
 void cListBook::xuatSachMoiNhat() const {
     if (n == 0) {
         cout << "Danh sach rong\n";
