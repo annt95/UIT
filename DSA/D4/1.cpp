@@ -15,16 +15,16 @@ NODE *CreateNode(float x){
     p->pNext=NULL;
     return p;
 }
-struct stack{
+struct Stack{
     NODE *top;
 };
-bool empty(const stack &s){
+bool empty(const Stack &s){
     return (s.top==NULL);
 }
-void CreateEmptyStack(stack &s){
+void CreateEmptyStack(Stack &s){
     s.top=NULL;
 }
-void push(stack &s, float x){
+void push(Stack &s, float x){
     NODE *p=CreateNode(x);
     if(s.top==NULL) s.top= p;
     else {
@@ -32,13 +32,13 @@ void push(stack &s, float x){
         s.top=p;
     }
 }
-void pop (stack &s) {
+void pop (Stack &s) {
     if(s.top==NULL) return;
     NODE *p= s.top;
     s.top=s.top->pNext;
     delete p;
 }
-float& top(stack s) {
+float& top(Stack s) {
     return s.top->info;
 }
 bool isOperator(char x){
@@ -57,7 +57,7 @@ void InputPostFix(char postix[], int &n){
     }
 }
 float evaluate_expression(char postfix[], int n){
-    stack s;
+    Stack s;
     CreateEmptyStack(s);
 
     for (int i=0; i<n; i++){

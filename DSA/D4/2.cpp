@@ -7,7 +7,7 @@ struct NODE{
     NODE *pNext;
 };
 
-struct stack{
+struct Stack{
     NODE *top;
 };
 
@@ -18,32 +18,32 @@ NODE *CreateNode(int x){
     return p;
 }
 
-void CreateEmptyStack(stack &s){
+void CreateEmptyStack(Stack &s){
     s.top=NULL;
 }
 
-bool empty(const stack &s){
+bool empty(const Stack &s){
     return s.top==NULL;
 }
 
-void push(stack &s, int x){
+void push(Stack &s, int x){
     NODE *p=CreateNode(x);
     p->pNext=s.top;
     s.top=p;
 }
 
-void pop(stack &s){
+void pop(Stack &s){
     if (empty(s)) return;
     NODE *p=s.top;
     s.top=s.top->pNext;
     delete p;
 }
 
-int top(const stack &s){
+int top(const Stack &s){
     return s.top->info;
 }
 
-void Testing_Push_Pop_Top_Stack(stack &s){
+void Testing_Push_Pop_Top_Stack(Stack &s){
     CreateEmptyStack(s);
     bool firstOutput=true;
     int x;
@@ -70,7 +70,7 @@ void Testing_Push_Pop_Top_Stack(stack &s){
 
 
 int main() {
-    stack s;
+    Stack s;
 	Testing_Push_Pop_Top_Stack(s);
     return 0;
 }

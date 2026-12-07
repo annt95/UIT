@@ -1,6 +1,6 @@
 #include <iostream>
 #include <climits>
-#include <bits/stdc++.h>
+#include <vector>
 #define MAXN 150000
 
 void NhapMang(int A[], int &N) {
