@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(d1_1 DSA/D1/D1_1.cpp)
+add_executable(OOP_D6_PhanSo OOP/D6/main.cpp OOP/D6/PhanSo.cpp)
 add_executable(D7_demo1 DSA/D7/demo1.cpp)
 add_executable(D7_2 DSA/D7/2.cpp)
 add_executable(TH01 DSA/D4/TH01.cpp)
