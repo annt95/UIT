@@ -1,15 +1,11 @@
-//
-// Created by Uyên on 7/12/26.
-//
 #include <iostream>
 #include <cmath>
 using namespace std;
 
 class SoPhuc {
-    double thuc; // phan thuc
-    double ao;   // phan ao
+    double thuc;
+    double ao;
 public:
-    // Constructor khong explicit -> so thuc tu dong chuyen thanh so phuc (ao = 0)
     SoPhuc(double thuc = 0, double ao = 0) : thuc(thuc), ao(ao) {}
 
     double getThuc() const { return thuc; }
@@ -21,7 +17,6 @@ public:
     SoPhuc lienHop() const { return SoPhuc(thuc, -ao); }
     bool laSoThuc() const { return ao == 0; }
 
-    // Dung friend de ho tro ca truong hop so thuc dung truoc: 2 + z
     friend SoPhuc operator+(const SoPhuc &a, const SoPhuc &b);
     friend SoPhuc operator-(const SoPhuc &a, const SoPhuc &b);
     friend SoPhuc operator*(const SoPhuc &a, const SoPhuc &b);
@@ -33,23 +28,19 @@ public:
     friend istream &operator>>(istream &is, SoPhuc &z);
 };
 
-// A + B = (a1 + b1, a2 + b2)
 SoPhuc operator+(const SoPhuc &a, const SoPhuc &b) {
     return SoPhuc(a.thuc + b.thuc, a.ao + b.ao);
 }
 
-// A - B = (a1 - b1, a2 - b2)
 SoPhuc operator-(const SoPhuc &a, const SoPhuc &b) {
     return SoPhuc(a.thuc - b.thuc, a.ao - b.ao);
 }
 
-// A * B = (a1*b1 - a2*b2, a1*b2 + a2*b1)
 SoPhuc operator*(const SoPhuc &a, const SoPhuc &b) {
     return SoPhuc(a.thuc * b.thuc - a.ao * b.ao,
                   a.thuc * b.ao + a.ao * b.thuc);
 }
 
-// A / B = ((a1*b1 + a2*b2) / (b1^2 + b2^2), (b1*a2 - a1*b2) / (b1^2 + b2^2))
 SoPhuc operator/(const SoPhuc &a, const SoPhuc &b) {
     double mau = b.thuc * b.thuc + b.ao * b.ao;
     if (mau == 0) {
@@ -104,7 +95,6 @@ int main() {
     cout << "A == B ? " << (a == b ? "Dung" : "Sai") << endl;
     cout << "|A| = " << a.module() << ", lien hop cua A = " << a.lienHop() << endl;
 
-    // So thuc duoc xem nhu so phuc dac biet (phan ao = 0)
     double x = 2;
     SoPhuc c = x;
     cout << "\nSo thuc x = " << x << " -> so phuc c = " << c << endl;

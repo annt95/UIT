@@ -1,11 +1,7 @@
-//
-// Created by Uyên on 7/12/26.
-//
 #include <iostream>
 #include <cstdlib>
 using namespace std;
 
-// ===================== Lop PhanSo (theo khai bao de bai) =====================
 class PhanSo {
 private:
     int tuso;
@@ -13,7 +9,7 @@ private:
 public:
     PhanSo(int t = 0, int m = 1);
     PhanSo(const PhanSo &p);
-    PhanSo &operator=(const PhanSo &p) = default; // can cho phep gan trong DSPhanSo
+    PhanSo &operator=(const PhanSo &p) = default;
     int LayTu();
     int LayMau();
     void GanTu(int t);
@@ -25,7 +21,6 @@ public:
     PhanSo operator-(PhanSo);
 };
 
-// Ham phu: uoc chung lon nhat, dung de rut gon
 int UCLN(int a, int b) {
     a = abs(a);
     b = abs(b);
@@ -54,7 +49,6 @@ int PhanSo::LayMau() { return mauso; }
 
 void PhanSo::GanTu(int t) { tuso = t; }
 
-// Mau phai khac 0 va luon duong
 void PhanSo::GanMau(int m) {
     if (m == 0) return;
     if (m < 0) {
@@ -84,7 +78,6 @@ void PhanSo::Xuat() {
         cout << tuso << "/" << mauso;
 }
 
-// a. Toan tu > : a/b > c/d  <=>  a*d > c*b  (vi mau luon duong)
 bool PhanSo::operator>(PhanSo p) {
     return (long long) tuso * p.mauso > (long long) p.tuso * mauso;
 }
@@ -103,7 +96,6 @@ PhanSo PhanSo::operator-(PhanSo p) {
     return PhanSo(t / uc, m / uc);
 }
 
-// ===================== b. Lop DSPhanSo =====================
 class DSPhanSo {
 private:
     PhanSo *ds;
@@ -151,7 +143,6 @@ DSPhanSo::~DSPhanSo() {
 
 int DSPhanSo::LaySoLuong() { return n; }
 
-// Nhap gia tri cho cac phan so trong mang
 void DSPhanSo::Nhap() {
     int sl;
     do {
@@ -176,7 +167,6 @@ void DSPhanSo::Xuat() {
     cout << endl;
 }
 
-// Tim phan so co gia tri lon nhat
 PhanSo DSPhanSo::TimMax() {
     if (n == 0) return PhanSo();
     PhanSo max = ds[0];
@@ -186,7 +176,6 @@ PhanSo DSPhanSo::TimMax() {
     return max;
 }
 
-// Tinh tong cac phan so trong mang
 PhanSo DSPhanSo::TinhTong() {
     PhanSo tong(0, 1);
     for (int i = 0; i < n; i++)
@@ -194,7 +183,6 @@ PhanSo DSPhanSo::TinhTong() {
     return tong;
 }
 
-// ===================== c. Chuong trinh chinh =====================
 int main() {
     DSPhanSo ds;
     ds.Nhap();
