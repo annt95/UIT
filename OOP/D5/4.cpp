@@ -1,6 +1,3 @@
-//
-// Created by Uyên on 7/12/26.
-//
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
@@ -9,9 +6,9 @@ using namespace std;
 
 class MaTran {
 private:
-    int m;      // so dong
-    int n;      // so cot
-    int **a;    // mang 2 chieu cap phat dong
+    int m;
+    int n;
+    int **a;
 
     void capPhat(int dong, int cot);
     void giaiPhong();
@@ -38,7 +35,6 @@ public:
     friend ostream &operator<<(ostream &os, const MaTran &mt);
 };
 
-// ---------------- Cap phat / giai phong ----------------
 void MaTran::capPhat(int dong, int cot) {
     m = dong > 0 ? dong : 0;
     n = cot > 0 ? cot : 0;
@@ -90,7 +86,6 @@ MaTran::~MaTran() {
     giaiPhong();
 }
 
-// ---------------- Truy xuat ----------------
 int MaTran::LaySoDong() const { return m; }
 
 int MaTran::LaySoCot() const { return n; }
@@ -99,7 +94,6 @@ bool MaTran::CungKichThuoc(const MaTran &other) const {
     return m == other.m && n == other.n;
 }
 
-// ---------------- Tao ngau nhien m dong, n cot ----------------
 void MaTran::TaoNgauNhien(int dong, int cot, int min, int max) {
     giaiPhong();
     capPhat(dong, cot);
@@ -108,7 +102,6 @@ void MaTran::TaoNgauNhien(int dong, int cot, int min, int max) {
             a[i][j] = min + rand() % (max - min + 1);
 }
 
-// ---------------- Nhap ma tran m dong, n cot ----------------
 void MaTran::Nhap(int dong, int cot) {
     giaiPhong();
     capPhat(dong, cot);
@@ -136,7 +129,6 @@ void MaTran::Xuat() const {
     cout << *this;
 }
 
-// ---------------- Operator cong / tru ----------------
 MaTran MaTran::operator+(const MaTran &other) const {
     if (!CungKichThuoc(other)) {
         cout << "Loi: hai ma tran khong cung kich thuoc, khong the cong!" << endl;
@@ -161,7 +153,6 @@ MaTran MaTran::operator-(const MaTran &other) const {
     return kq;
 }
 
-// ---------------- Operator >> << ----------------
 istream &operator>>(istream &is, MaTran &mt) {
     mt.Nhap();
     return is;
@@ -180,8 +171,6 @@ ostream &operator<<(ostream &os, const MaTran &mt) {
     return os;
 }
 
-// ---------------- Chuong trinh chinh ----------------
-// Cho nguoi dung chon tao ma tran ngau nhien hoac nhap tay
 void TaoMaTran(MaTran &mt, const char *ten, int dong, int cot) {
     int chon;
     do {
