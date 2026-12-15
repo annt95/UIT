@@ -54,6 +54,7 @@ add_executable(TH02_P3 DSA/TH02/Practice/3.cpp)
 add_executable(TH02_Exam1 DSA/TH02/Exam/1.cpp)
 add_executable(TH02_Exam2 DSA/TH02/Exam/2.cpp)
 add_executable(TH02_Exam3 DSA/TH02/Exam/3.cpp)
+add_executable(TH02_Exam4 DSA/TH02/Exam/4.cpp)
 
 add_executable(NMLT_1 NMLT/1.cpp)
 add_executable(NMLT_2 NMLT/2.cpp)
